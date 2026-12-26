@@ -71,7 +71,7 @@ window.PortfolioData = {
         { src: 'punchcards/06.jpg', type: 'image' },
         { src: 'punchcards/punchcards-demo.mp4', type: 'video', poster: 'punchcards/opening-frame.jpg' }
       ],
-      desc: ''
+      desc: '<strong>I Want My Feelings to Be Knitted (Interactive Web Application, Machine Knitting, 2026)</strong><br><br>A web-based punch card generator that translates spoken language into knitted patterns. Speech is transcribed and converted into binary sequences through a hash function, while emotionally charged words are assigned individually designed motifs. Calm takes a symmetrical form, avoidance leaves a hollow center, and anxiety breaks into fragments. Adjusting the tension or shuffling the punched holes allows for deliberate mistranslation, leaving the emotional motifs intact. The resulting pattern is cut into acetate and fed through a knitting machine. The work questions what survives the loss of legibility and whether emotion can be shared through a pattern whose original meaning remains inaccessible, even to the person who spoke it.'
     },
     {
       id: 'take-it-to-go',
