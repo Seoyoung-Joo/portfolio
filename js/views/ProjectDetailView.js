@@ -22,6 +22,7 @@ class ProjectDetailView {
     const project = this.store.findById(projectId);
     if (!project) return;
 
+    clearTimeout(this.closeTimer);
     this.currentId = projectId;
     this.mediaManager.setCurrentProject(projectId);
 
@@ -46,7 +47,8 @@ class ProjectDetailView {
 
   close() {
     this.overlay.classList.add('closing');
-    setTimeout(() => this.overlay.classList.remove('open', 'closing'), 300);
+    this.overlay.querySelectorAll('video').forEach(video => video.pause());
+    this.closeTimer = setTimeout(() => this.overlay.classList.remove('open', 'closing'), 300);
     this.currentId = null;
     this.mediaManager.setCurrentProject(null);
   }
