@@ -79,7 +79,13 @@ class ProjectStore {
   }
 
   byCategory(categoryId) {
-    return this.projects.filter(project => project.cat === categoryId);
+    const projects = this.projects.filter(project => project.cat === categoryId);
+    if (categoryId !== 'installation') return projects;
+
+    // Editor drafts have browser-specific IDs. Sort only the display copy.
+    const priority = new Map([['Bird House', 0], ['The World of Olympia', 1]]);
+    const rank = project => priority.get(project.title) ?? priority.size;
+    return projects.sort((a, b) => rank(a) - rank(b));
   }
 
   findById(projectId) {
