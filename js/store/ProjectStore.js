@@ -36,16 +36,25 @@ class ProjectStore {
       .map(project => {
         seen.add(project.id);
         // Keep the editor ID for local descriptions. Import the gallery only once.
-        if (birdHouse && /^\d+$/.test(project.id) && project.cat === birdHouse.cat &&
-            project.title === birdHouse.title) {
+        const birdDraft = birdHouse && /^\d+$/.test(project.id) &&
+          project.cat === birdHouse.cat && project.title === birdHouse.title;
+        if (birdHouse && (birdDraft || project.id === birdHouse.id)) {
           seen.add(birdHouse.id);
-          if (project.birdGalleryImported) return project;
-          return {
-            ...birdHouse, ...project,
-            birdGalleryImported: true,
-            previousDraftMedia: project.media || [],
-            media: birdHouse.media.map(item => ({ ...item }))
-          };
+          if (birdDraft && !project.birdGalleryImported) {
+            return {
+              ...birdHouse, ...project,
+              birdGalleryImported: true,
+              previousDraftMedia: project.media || [],
+              media: birdHouse.media.map(item => ({ ...item }))
+            };
+          }
+          const media = [...(project.media || birdHouse.media)];
+          const next = birdHouse.media.find(item => item.src === 'bird-house/birdpad_05.mp4');
+          const previous = media.findIndex(item => item.src === 'bird-house/birdpad_04vid.mp4');
+          if (next && previous >= 0 && !media.some(item => item.src === next.src)) {
+            media.splice(previous + 1, 0, { ...next });
+          }
+          return { ...birdHouse, ...project, media };
         }
         const isDraft = punchcard && /^\d+$/.test(project.id) && project.cat === punchcard.cat &&
             project.title === punchcard.title && !defaultById.has(project.id);

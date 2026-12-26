@@ -14,7 +14,8 @@ window.PortfolioData = {
         { src: 'bird-house/birdpad_02.jpg', type: 'image' },
         { src: 'bird-house/birdpad_01.jpg', type: 'image' },
         { src: 'bird-house/birdpad_03.jpg', type: 'image' },
-        { src: 'bird-house/birdpad_04vid.mp4', type: 'video', poster: 'bird-house/birdpad_04.jpg' }
+        { src: 'bird-house/birdpad_04vid.mp4', type: 'video', poster: 'bird-house/birdpad_04.jpg' },
+        { src: 'bird-house/birdpad_05.mp4', type: 'video', poster: 'bird-house/birdpad_05.jpg' }
       ],
       desc: ''
     },
