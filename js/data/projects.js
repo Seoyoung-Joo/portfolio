@@ -69,7 +69,7 @@ window.PortfolioData = {
         { src: 'punchcards/04.jpg', type: 'image' },
         { src: 'punchcards/05.jpg', type: 'image' },
         { src: 'punchcards/06.jpg', type: 'image' },
-        { src: 'punchcards/punchcards-demo.mp4', type: 'video', poster: 'punchcards/punchcards-demo.jpg' }
+        { src: 'punchcards/punchcards-demo.mp4', type: 'video', poster: 'punchcards/opening-frame.jpg' }
       ],
       desc: ''
     },

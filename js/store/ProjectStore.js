@@ -34,13 +34,16 @@ class ProjectStore {
       .filter(project => project && project.id && !seen.has(project.id))
       .map(project => {
         seen.add(project.id);
-        if (punchcard && /^\d+$/.test(project.id) && project.cat === punchcard.cat &&
-            project.title === punchcard.title && !defaultById.has(project.id)) {
+        const isDraft = punchcard && /^\d+$/.test(project.id) && project.cat === punchcard.cat &&
+            project.title === punchcard.title && !defaultById.has(project.id);
+        if (punchcard && (isDraft || project.id === punchcard.id)) {
           seen.add(punchcard.id);
-          const media = [...(project.media || [])];
+          const media = [...(project.media || punchcard.media)];
           const demo = punchcard.media.find(item => item.type === 'video');
-          if (demo && !media.some(item => item.src === demo.src)) media.push({ ...demo });
-          return { ...project, media };
+          const index = media.findIndex(item => item.src === demo.src);
+          if (index >= 0) media[index] = { ...media[index], poster: demo.poster };
+          else if (isDraft) media.push({ ...demo });
+          return { ...punchcard, ...project, media };
         }
         const defaultProject = defaultById.get(project.id);
         return defaultProject ? { ...defaultProject, ...project } : project;

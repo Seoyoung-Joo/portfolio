@@ -29,6 +29,9 @@ class ProjectDetailView {
     this.category.textContent = category;
     this.title.textContent = project.title;
     this.year.textContent = project.year;
+    const punchcard = this.store.findDefaultById('emotion-punchcard-generator');
+    document.getElementById('d-source').hidden = !(punchcard &&
+      (project.id === punchcard.id || (project.cat === punchcard.cat && project.title === punchcard.title)));
 
     const defaultProject = this.store.findDefaultById(project.id);
     const desc = localStorage.getItem(`pf_desc_${project.id}`) || project.desc || defaultProject?.desc || '';

@@ -231,6 +231,8 @@ body {
 .d-cat   { font-size:.6875rem; letter-spacing:.1em; text-transform:uppercase; color:#aaa; margin-bottom:8px; }
 .d-title { font-size:clamp(2rem,5vw,4.5rem); font-weight:700; letter-spacing:-.012em; line-height:.96; margin-bottom:.5rem; }
 .d-year  { font-size:.6875rem; color:#aaa; margin-bottom:2.5rem; outline:none; }
+.d-source:not([hidden]) { display:inline-block; color:inherit; font-size:.8125rem; text-underline-offset:3px; margin-bottom:2rem; }
+.d-year:has(+ .d-source:not([hidden])) { margin-bottom:.625rem; }
 .admin .d-year { cursor:text; }
 .media-list { display:flex; flex-direction:column; gap:10px; margin-bottom:10px; }
 .media-slot { width:100%; background:#f0f0f0; }
@@ -530,6 +532,7 @@ Currently pursuing a BFA in Art and Computation at Rhode Island School of Design
     <div class="d-cat"   id="d-cat"></div>
     <div class="d-title" id="d-title"></div>
     <div class="d-year"  id="d-year"></div>
+    <a class="d-source" id="d-source" hidden href="https://github.com/Seoyoung-Joo/Punch-Card-Generator" target="_blank" rel="noopener noreferrer">View code on GitHub ↗</a>
     <div class="media-list" id="d-media"></div>
     <label class="upload-btn">
       <span>+ Upload image / video</span>
@@ -588,13 +591,13 @@ Currently pursuing a BFA in Art and Computation at Rhode Island School of Design
   </div>
 </div>
 
-<script src="js/data/projects.js?v=punchcards-1"></script>
-<script src="js/store/ProjectStore.js?v=punchcards-1"></script>
+<script src="js/data/projects.js?v=punchcards-2"></script>
+<script src="js/store/ProjectStore.js?v=punchcards-2"></script>
 <script src="js/controllers/AdminController.js?v=media-order-6"></script>
 <script src="js/controllers/AboutController.js?v=media-order-6"></script>
 <script src="js/views/ProjectRenderer.js?v=media-order-6"></script>
 <script src="js/controllers/MediaManager.js?v=media-order-6"></script>
-<script src="js/views/ProjectDetailView.js?v=media-order-6"></script>
+<script src="js/views/ProjectDetailView.js?v=punchcards-2"></script>
 <script src="js/views/AddProjectModal.js?v=media-order-6"></script>
 <script src="js/views/OrderPanel.js?v=media-order-6"></script>
 <script src="js/PortfolioApp.js?v=media-order-6"></script>
