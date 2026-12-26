@@ -35,7 +35,9 @@ class ProjectDetailView {
       (project.id === punchcard.id || (project.cat === punchcard.cat && project.title === punchcard.title));
     document.getElementById('d-source').hidden = !isPunchcard;
 
-    const defaultProject = isPunchcard ? punchcard : this.store.findDefaultById(project.id);
+    const defaultProject = isPunchcard ? punchcard : this.store.findDefaultById(
+      project.birdGalleryImported ? 'bird-house' : project.id
+    );
     const desc = localStorage.getItem(`pf_desc_${project.id}`) || project.desc || defaultProject?.desc || '';
     this.setDescContent(desc);
     this.mediaManager.render(project);

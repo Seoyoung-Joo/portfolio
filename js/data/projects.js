@@ -17,7 +17,7 @@ window.PortfolioData = {
         { src: 'bird-house/birdpad_04vid.mp4', type: 'video', poster: 'bird-house/birdpad_04.jpg' },
         { src: 'bird-house/birdpad_05.mp4', type: 'video', poster: 'bird-house/birdpad_05.jpg' }
       ],
-      desc: ''
+      desc: '<strong>Bird House (Interactive Sound Installation, Arduino, Raspberry Pi, 2026)</strong><br><br>A birdhouse-shaped instrument built around field recordings of bird calls collected by the artist and processed in Audacity. Thirteen buttons connected to an Arduino send signals to a Raspberry Pi, triggering individual sounds and corresponding bird silhouettes on a screen. With each press, another bird enters the composition. As the instrument is played, overlapping calls and accumulating silhouettes gradually populate an otherwise empty landscape, allowing visitors to compose their own flock through sound.'
     },
     {
       id: 'though-their-voices-are-so-soft',
