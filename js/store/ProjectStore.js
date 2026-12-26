@@ -49,7 +49,9 @@ class ProjectStore {
             };
           }
           const media = [...(project.media || birdHouse.media)];
-          const next = birdHouse.media.find(item => item.src === 'bird-house/birdpad_05.mp4');
+          const next = birdHouse.media.find(item => item.src === 'bird-house/birdpad_05-sdr.mp4');
+          const oldClip = media.findIndex(item => item.src === 'bird-house/birdpad_05.mp4');
+          if (next && oldClip >= 0) media[oldClip] = { ...media[oldClip], ...next };
           const previous = media.findIndex(item => item.src === 'bird-house/birdpad_04vid.mp4');
           if (next && previous >= 0 && !media.some(item => item.src === next.src)) {
             media.splice(previous + 1, 0, { ...next });
