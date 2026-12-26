@@ -231,8 +231,6 @@ body {
 .d-cat   { font-size:.6875rem; letter-spacing:.1em; text-transform:uppercase; color:#aaa; margin-bottom:8px; }
 .d-title { font-size:clamp(2rem,5vw,4.5rem); font-weight:700; letter-spacing:-.012em; line-height:.96; margin-bottom:.5rem; }
 .d-year  { font-size:.6875rem; color:#aaa; margin-bottom:2.5rem; outline:none; }
-.d-source:not([hidden]) { display:inline-block; color:inherit; font-size:.8125rem; text-underline-offset:3px; margin-bottom:2rem; }
-.d-year:has(+ .d-source:not([hidden])) { margin-bottom:.625rem; }
 .admin .d-year { cursor:text; }
 .media-list { display:flex; flex-direction:column; gap:10px; margin-bottom:10px; }
 .media-slot { width:100%; background:#f0f0f0; }
@@ -249,7 +247,10 @@ body {
 .url-row { display:flex; border:1px solid #000; margin-top:8px; }
 .url-row input { flex:1; padding:7px 10px; font-size:12px; font-family:var(--font); border:none; outline:none; background:transparent; }
 .url-row button { padding:7px 12px; font-size:.6875rem; letter-spacing:.08em; text-transform:uppercase; font-family:var(--font); border:none; border-left:1px solid #000; background:#000; color:#fff; cursor:pointer; }
-.d-desc-lbl { font-size:.6875rem; letter-spacing:.1em; text-transform:uppercase; color:#aaa; margin:1.75rem 0 .5rem; }
+.d-desc-heading { display:flex; flex-wrap:wrap; align-items:center; gap:.375rem 1rem; margin:1.75rem 0 .5rem; }
+.d-source:not([hidden]) { display:inline-flex; align-items:center; min-height:2rem; color:#064bd8; font-size:.9375rem; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+.d-source:hover, .d-source:focus-visible { color:#002c91; text-decoration-thickness:2px; }
+.d-desc-lbl { font-size:.6875rem; letter-spacing:.1em; text-transform:uppercase; color:#aaa; }
 .d-desc { font-size:.9375rem; line-height:1.8; width:100%; border-top:1px solid #e8e8e8; border-bottom:1px solid #e8e8e8; padding:.875rem 0; background:transparent; font-family:var(--font); color:#000; outline:none; min-height:90px; white-space:pre-wrap; }
 .desc-tools { display:none; gap:.5rem; margin-top:.75rem; }
 .desc-tools button { padding:8px 12px; background:#000; color:#fff; border:none; cursor:pointer; font-family:var(--font); font-size:.6875rem; letter-spacing:.08em; text-transform:uppercase; }
@@ -532,7 +533,6 @@ Currently pursuing a BFA in Art and Computation at Rhode Island School of Design
     <div class="d-cat"   id="d-cat"></div>
     <div class="d-title" id="d-title"></div>
     <div class="d-year"  id="d-year"></div>
-    <a class="d-source" id="d-source" hidden href="https://github.com/Seoyoung-Joo/Punch-Card-Generator" target="_blank" rel="noopener noreferrer">View code on GitHub ↗</a>
     <div class="media-list" id="d-media"></div>
     <label class="upload-btn">
       <span>+ Upload image / video</span>
@@ -543,7 +543,10 @@ Currently pursuing a BFA in Art and Computation at Rhode Island School of Design
       <input type="text" id="media-url" placeholder="Paste image or video URL…">
       <button onclick="addURL()">Add</button>
     </div>
-    <div class="d-desc-lbl">Description</div>
+    <div class="d-desc-heading">
+      <div class="d-desc-lbl">Description</div>
+      <a class="d-source" id="d-source" hidden href="https://github.com/Seoyoung-Joo/Punch-Card-Generator" target="_blank" rel="noopener noreferrer">View code on GitHub ↗</a>
+    </div>
     <div class="d-desc" id="d-desc" contenteditable="false" oninput="saveDesc()"></div>
     <div class="desc-tools">
       <button onclick="toggleBold()">Bold</button>
