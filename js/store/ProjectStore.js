@@ -26,11 +26,22 @@ class ProjectStore {
 
   mergeSavedProjects(savedProjects) {
     const defaultById = new Map(this.defaultProjects.map(project => [project.id, project]));
+    // The editor created the original punchcard draft with a timestamp ID.
+    // Keep its ID for locally saved descriptions and append the published demo once.
+    const punchcard = defaultById.get('emotion-punchcard-generator');
     const seen = new Set();
     const merged = savedProjects
       .filter(project => project && project.id && !seen.has(project.id))
       .map(project => {
         seen.add(project.id);
+        if (punchcard && /^\d+$/.test(project.id) && project.cat === punchcard.cat &&
+            project.title === punchcard.title && !defaultById.has(project.id)) {
+          seen.add(punchcard.id);
+          const media = [...(project.media || [])];
+          const demo = punchcard.media.find(item => item.type === 'video');
+          if (demo && !media.some(item => item.src === demo.src)) media.push({ ...demo });
+          return { ...project, media };
+        }
         const defaultProject = defaultById.get(project.id);
         return defaultProject ? { ...defaultProject, ...project } : project;
       });

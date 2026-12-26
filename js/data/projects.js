@@ -58,6 +58,22 @@ window.PortfolioData = {
       desc: `<strong>Diagnosis 0:1 (p5.js, 2026)</strong><br><br>A time-based digital work built in p5.js. Circles repeatedly collide with rectangular boxes, breaking them into smaller fragments with each impact. When one sequence ends, its final state becomes the starting point for the next.<br><br>The work draws from Yi Sang’s poem and the idea of periodic boundary conditions, but approaches them through motion rather than direct illustration. Through repeated collision, overlap, and division, the piece creates a system that keeps changing without fully resolving.`
     },
     {
+      id: 'emotion-punchcard-generator',
+      title: 'Emotion Punchcard Generator',
+      year: '2026',
+      cat: 'web-based',
+      media: [
+        { src: 'punchcards/01.jpg', type: 'image' },
+        { src: 'punchcards/02.jpg', type: 'image' },
+        { src: 'punchcards/03.jpg', type: 'image' },
+        { src: 'punchcards/04.jpg', type: 'image' },
+        { src: 'punchcards/05.jpg', type: 'image' },
+        { src: 'punchcards/06.jpg', type: 'image' },
+        { src: 'punchcards/punchcards-demo.mp4', type: 'video', poster: 'punchcards/punchcards-demo.jpg' }
+      ],
+      desc: ''
+    },
+    {
       id: 'take-it-to-go',
       title: 'Take It To Go!',
       year: '2025',
