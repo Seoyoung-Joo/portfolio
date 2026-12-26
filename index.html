@@ -247,6 +247,8 @@ body {
 .url-row { display:flex; border:1px solid #000; margin-top:8px; }
 .url-row input { flex:1; padding:7px 10px; font-size:12px; font-family:var(--font); border:none; outline:none; background:transparent; }
 .url-row button { padding:7px 12px; font-size:.6875rem; letter-spacing:.08em; text-transform:uppercase; font-family:var(--font); border:none; border-left:1px solid #000; background:#000; color:#fff; cursor:pointer; }
+body:not(.admin) .detail-inner:has(#d-desc:empty) .d-desc-heading,
+body:not(.admin) #d-desc:empty { display:none; }
 .d-desc-heading { display:flex; flex-wrap:wrap; align-items:center; gap:.375rem 1rem; margin:1.75rem 0 .5rem; }
 .d-source:not([hidden]) { display:inline-flex; align-items:center; min-height:2rem; color:#064bd8; font-size:.9375rem; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
 .d-source:hover, .d-source:focus-visible { color:#002c91; text-decoration-thickness:2px; }
@@ -594,8 +596,8 @@ Currently pursuing a BFA in Art and Computation at Rhode Island School of Design
   </div>
 </div>
 
-<script src="js/data/projects.js?v=punchcards-3"></script>
-<script src="js/store/ProjectStore.js?v=installation-order-1"></script>
+<script src="js/data/projects.js?v=bird-house-1"></script>
+<script src="js/store/ProjectStore.js?v=bird-house-1"></script>
 <script src="js/controllers/AdminController.js?v=media-order-6"></script>
 <script src="js/controllers/AboutController.js?v=media-order-6"></script>
 <script src="js/views/ProjectRenderer.js?v=media-order-6"></script>

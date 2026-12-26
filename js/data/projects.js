@@ -6,6 +6,19 @@ window.PortfolioData = {
   ],
   projects: [
     {
+      id: 'bird-house',
+      title: 'Bird House',
+      year: '2026',
+      cat: 'installation',
+      media: [
+        { src: 'bird-house/birdpad_02.jpg', type: 'image' },
+        { src: 'bird-house/birdpad_01.jpg', type: 'image' },
+        { src: 'bird-house/birdpad_03.jpg', type: 'image' },
+        { src: 'bird-house/birdpad_04vid.mp4', type: 'video', poster: 'bird-house/birdpad_04.jpg' }
+      ],
+      desc: ''
+    },
+    {
       id: 'though-their-voices-are-so-soft',
       title: 'Though their voices are so soft',
       year: '2025 Jan / sculpture + Projection',

@@ -29,11 +29,24 @@ class ProjectStore {
     // The editor created the original punchcard draft with a timestamp ID.
     // Keep its ID for locally saved descriptions and append the published demo once.
     const punchcard = defaultById.get('emotion-punchcard-generator');
+    const birdHouse = defaultById.get('bird-house');
     const seen = new Set();
     const merged = savedProjects
       .filter(project => project && project.id && !seen.has(project.id))
       .map(project => {
         seen.add(project.id);
+        // Keep the editor ID for local descriptions. Import the gallery only once.
+        if (birdHouse && /^\d+$/.test(project.id) && project.cat === birdHouse.cat &&
+            project.title === birdHouse.title) {
+          seen.add(birdHouse.id);
+          if (project.birdGalleryImported) return project;
+          return {
+            ...birdHouse, ...project,
+            birdGalleryImported: true,
+            previousDraftMedia: project.media || [],
+            media: birdHouse.media.map(item => ({ ...item }))
+          };
+        }
         const isDraft = punchcard && /^\d+$/.test(project.id) && project.cat === punchcard.cat &&
             project.title === punchcard.title && !defaultById.has(project.id);
         if (punchcard && (isDraft || project.id === punchcard.id)) {
