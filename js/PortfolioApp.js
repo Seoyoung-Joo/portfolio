@@ -1,6 +1,8 @@
 class PortfolioApp {
   constructor(data) {
     this.categories = data.categories;
+    this.copyButton = document.getElementById('copy-project-link');
+    this.siteTitle = document.title;
     this.store = new ProjectStore(data.projects);
     this.admin = new AdminController('1234');
     this.about = new AboutController();
@@ -20,13 +22,58 @@ class PortfolioApp {
     this.renderer.render();
     this.bindEvents();
     this.bindGlobalHandlers();
-    this.restoreProject(history.state);
+    const url = new URL(location.href);
+    const slug = url.searchParams.get('project');
+    const linked = slug && this.store.projects.find(p => this.publicId(p) === slug);
+    if (linked && !history.state?.portfolioProject) {
+      // A shared link needs a Work entry beneath it, but a reload already has one.
+      url.searchParams.delete('project');
+      history.replaceState(null, '', url);
+      this.openProject(linked.id);
+    } else {
+      if (slug && !linked) {
+        url.searchParams.delete('project');
+        history.replaceState(null, '', url);
+      }
+      this.restoreProject(history.state);
+    }
+  }
+
+  publicId(project) {
+    if (!project) return null;
+    const published = this.store.findDefaultById(project.id) ||
+      this.store.defaultProjects.find(p => p.title === project.title && p.cat === project.cat);
+    return published?.id || null;
+  }
+
+  projectUrl(project) {
+    const slug = this.publicId(project);
+    if (!slug) return null;
+    const url = new URL(location.pathname, location.origin);
+    url.searchParams.set('project', slug);
+    return url.href;
+  }
+
+  async copyProjectLink() {
+    const url = this.projectUrl(this.detail.currentProject());
+    if (!url) return;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (this.projectUrl(this.detail.currentProject()) !== url) return;
+      this.copyButton.textContent = 'Copied!';
+      clearTimeout(this.copyTimer);
+      this.copyTimer = setTimeout(() => { this.copyButton.textContent = 'Copy link'; }, 1800);
+    } catch {
+      window.prompt('Copy this project link', url);
+    }
   }
 
   openProject(projectId) {
-    if (this.detail.currentId || !this.store.findById(projectId)) return;
-    history.pushState({ ...history.state, portfolioProject: projectId }, '');
-    this.detail.open(projectId);
+    const project = this.store.findById(projectId);
+    if (this.detail.currentId || !project) return;
+    history.pushState({ ...history.state, portfolioProject: projectId }, '',
+      this.projectUrl(project) || location.href);
+    this.restoreProject(history.state);
   }
 
   backToWork() {
@@ -42,7 +89,11 @@ class PortfolioApp {
   restoreProject(state) {
     this.goingBack = false;
     const id = state?.portfolioProject;
-    if (id && this.store.findById(id)) {
+    const project = id && this.store.findById(id);
+    document.title = project ? project.title + ' | ' + this.siteTitle : this.siteTitle;
+    this.copyButton.hidden = !this.publicId(project);
+    this.copyButton.textContent = 'Copy link';
+    if (project) {
       this.detail.open(id);
     } else if (this.detail.currentId) {
       this.media.closeLightbox();
@@ -52,6 +103,7 @@ class PortfolioApp {
   }
 
   bindEvents() {
+    this.copyButton.addEventListener('click', () => this.copyProjectLink());
     window.addEventListener('popstate', event => this.restoreProject(event.state));
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') {

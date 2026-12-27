@@ -226,8 +226,10 @@ body {
 @keyframes slideDown { to{opacity:0;transform:translateY(10px);} }
 
 .detail-inner { max-width: 800px; margin: 0 auto; padding: 3.5rem 2.5rem 6rem; }
-.d-back { font-size:0.6875rem; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; margin-bottom:2.5rem; background:none; border:none; font-family:var(--font); color:#aaa; display:inline-block; transition:color .15s; }
-.d-back:hover { color:#000; }
+.detail-nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:2rem; }
+.detail-nav button { min-height:32px; font-size:0.6875rem; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; background:none; border:none; font-family:var(--font); color:#666; transition:color .15s; }
+.detail-nav button[hidden] { display:none; }
+.detail-nav button:hover { color:#000; }
 .d-cat   { font-size:.6875rem; letter-spacing:.1em; text-transform:uppercase; color:#aaa; margin-bottom:8px; }
 .d-title { font-size:clamp(2rem,5vw,4.5rem); font-weight:700; letter-spacing:-.012em; line-height:.96; margin-bottom:.5rem; }
 .d-year  { font-size:.6875rem; color:#aaa; margin-bottom:2.5rem; outline:none; }
@@ -531,7 +533,10 @@ Currently pursuing a BFA in Art and Computation at Rhode Island School of Design
 <!-- DETAIL OVERLAY -->
 <div class="detail-overlay" id="detail-overlay">
   <div class="detail-inner">
-    <button class="d-back" onclick="closeDetail()">← Back</button>
+    <div class="detail-nav">
+      <button class="d-back" onclick="closeDetail()">← Back</button>
+      <button id="copy-project-link" hidden aria-live="polite">Copy link</button>
+    </div>
     <div class="d-cat"   id="d-cat"></div>
     <div class="d-title" id="d-title"></div>
     <div class="d-year"  id="d-year"></div>
@@ -605,7 +610,7 @@ Currently pursuing a BFA in Art and Computation at Rhode Island School of Design
 <script src="js/views/ProjectDetailView.js?v=bird-desc-1"></script>
 <script src="js/views/AddProjectModal.js?v=media-order-6"></script>
 <script src="js/views/OrderPanel.js?v=media-order-6"></script>
-<script src="js/PortfolioApp.js?v=history-1"></script>
+<script src="js/PortfolioApp.js?v=project-links-1"></script>
 <script src="js/main.js?v=media-order-6"></script>
 </body>
 </html>
